@@ -1,0 +1,40 @@
+[project]
+name = "residencial-aurora"
+version = "0.1.0"
+description = "Assistente virtual do Residencial Aurora: Google ADK + FastAPI + SQLite"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Versão exata do ADK, série 2 (exigência do desafio).
+    "google-adk==2.16.0",
+    "fastapi>=0.133,<1",
+    "uvicorn[standard]>=0.34,<1",
+    "python-dotenv>=1,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+aurora-api = "app.main:run"
+aurora-restore = "app.scripts.restore:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    # Emitido internamente pelo AgentTool do ADK 2.16 (não é uso nosso do argumento).
+    "ignore:The `plugins` argument is deprecated:DeprecationWarning",
+]
